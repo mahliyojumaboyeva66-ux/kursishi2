@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Eng ishonchli parol menejeri</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <!-- Kirish / yaratish oynasi -->
+  <section id="auth" class="auth hidden">
+    <div class="auth-card">
+      <div class="logo-badge" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#7FB2FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+      </div>
+      <h1>Eng ishonchli parol menejeri</h1>
+      <p id="auth-hint" class="muted"></p>
+      <label>Master parol
+        <input type="password" id="master" placeholder="Master parol" autocomplete="current-password">
+      </label>
+      <button id="auth-btn" type="button" class="primary"></button>
+      <p id="auth-error" class="error"></p>
+      <p class="muted small">Parollar qurilmangizda shifrlangan holda saqlanadi.</p>
+    </div>
+  </section>
+
+  <!-- Omborxona -->
+  <div id="vault" class="hidden">
+    <header class="topbar">
+      <div class="brand">
+        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7FB2FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+        Eng ishonchli parol menejeri
+      </div>
+      <button id="lock-btn" type="button" class="secondary">Qulflash</button>
+    </header>
+
+    <section class="hero">
+      <h1>Bitta parolni eslang, qolganini biz saqlaymiz</h1>
+    </section>
+
+    <main class="layout">
+      <section class="card">
+        <h2>Yangi akkaunt</h2>
+        <label>Sayt
+          <input id="f-site" placeholder="github.com">
+        </label>
+        <label>Login yoki email
+          <input id="f-user" placeholder="ali@mail.uz">
+        </label>
+        <label>Parol
+          <input id="f-pass" type="text" placeholder="Parol kiriting yoki yarating">
+        </label>
+        <div class="meter-row">
+          <div class="meter"><div id="strength-bar"></div></div>
+          <span id="strength-text"></span>
+          <button id="gen-btn" type="button" class="secondary">Yaratish</button>
+        </div>
+        <label>Izoh (ixtiyoriy)
+          <input id="f-notes" placeholder="Masalan: universitet akkaunti">
+        </label>
+        <button id="add-btn" type="button" class="primary wide">Qo'shish</button>
+        <p id="add-error" class="error"></p>
+      </section>
+
+      <section>
+        <label class="sr-label">Qidirish
+          <input id="search" class="search" placeholder="Sayt yoki login bo'yicha qidirish">
+        </label>
+        <ul id="list"></ul>
+        <p id="empty" class="muted hidden">Hozircha akkauntlar yo'q.</p>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
